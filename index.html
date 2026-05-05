@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sticker Manager 2026 | World Cup 48</title>
+    <title>Sticker Manager 2026 | Histórico por País</title>
     <style>
         :root {
             --primary: #00ff88;
-            --legend: #ffcc00;
             --bg: #0a0a0a;
             --card-bg: #161616;
             --text: #ffffff;
-            --danger: #ff4444;
+            --accent: #222;
         }
 
         body {
@@ -21,21 +20,14 @@
             margin: 0;
             padding: 20px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .app-container {
-            width: 100%;
-            max-width: 450px;
-        }
+        .app-container { width: 100%; max-width: 500px; }
 
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .header h2 { color: var(--primary); letter-spacing: 2px; margin-bottom: 5px; }
-        .header p { color: #555; font-size: 0.8rem; margin: 0; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h2 { color: var(--primary); letter-spacing: 2px; margin: 0; }
 
         .stats-grid {
             display: grid;
@@ -49,102 +41,88 @@
             padding: 15px;
             border-radius: 12px;
             text-align: center;
-            border: 1px solid #222;
+            border: 1px solid var(--accent);
         }
 
-        .stat-box span { font-size: 0.7rem; color: #888; text-transform: uppercase; }
         .stat-box div { font-size: 1.6rem; font-weight: bold; color: var(--primary); }
 
         .search-section {
             background: var(--card-bg);
             padding: 20px;
             border-radius: 15px;
-            border: 1px solid #333;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+            border: 1px solid var(--accent);
+            margin-bottom: 30px;
         }
 
         input {
             width: 100%;
             padding: 15px;
-            background: #222;
-            border: 1px solid #444;
+            background: #000;
+            border: 1px solid #333;
             border-radius: 10px;
             color: var(--primary);
             font-size: 1.1rem;
-            font-weight: bold;
             box-sizing: border-box;
             outline: none;
             text-align: center;
         }
 
-        input:focus { border-color: var(--primary); }
-
-        #displayResult { margin-top: 20px; min-height: 120px; }
-
-        /* Card de Resultado Animado */
-        .card {
-            border-top: 3px solid var(--primary);
-            padding-top: 15px;
-            animation: fadeIn 0.3s ease-out;
+        /* Estilo do Histórico */
+        .history-section {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
-        /* Estilo para Figurinhas Especiais/Legends */
-        .legend-card { border-top-color: var(--legend); }
-        .legend-text { color: var(--legend) !important; font-weight: bold; }
+        .country-group {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
 
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } }
+        .country-name {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sticker-tag {
+            display: inline-block;
+            background: #222;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 3px;
+            font-size: 0.85rem;
+        }
+
+        .sticker-tag span {
+            color: var(--primary);
+            font-weight: bold;
+            margin-left: 5px;
+        }
 
         .btn {
             width: 100%;
-            padding: 14px;
+            padding: 12px;
             margin-top: 10px;
             border-radius: 8px;
             border: none;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .btn-main { background: var(--primary); color: #000; }
-        .btn-sec { background: #333; color: #fff; }
-        .btn:active { transform: scale(0.96); }
-
-        .qty-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #222;
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 8px;
-        }
-
-        .btn-small {
-            background: #444;
-            color: white;
-            width: 35px;
-            height: 35px;
-            border-radius: 5px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-        }
         
-        .btn-small:hover { background: var(--primary); color: #000; }
-
-        .progress-bar {
-            height: 6px;
-            background: #222;
-            border-radius: 10px;
-            margin-top: 10px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--primary);
-            width: 0%;
-            transition: width 0.5s ease-in-out;
+        .qty-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
         }
     </style>
 </head>
@@ -152,16 +130,13 @@
 
     <div class="app-container">
         <div class="header">
-            <h2>WC 2026 TRACKER</h2>
-            <p>DATABASE: 980 FIGURINHAS</p>
-            <div class="progress-bar">
-                <div id="progressFill" class="progress-fill"></div>
-            </div>
+            <h2>WC 2026 PRO</h2>
+            <p style="color: #666;">Controle de Repetidas por País</p>
         </div>
 
         <div class="stats-grid">
             <div class="stat-box">
-                <span>Faltantes</span>
+                <span>Faltam</span>
                 <div id="stat-missing">980</div>
             </div>
             <div class="stat-box">
@@ -171,74 +146,112 @@
         </div>
 
         <div class="search-section">
-            <input type="text" id="stickerInput" placeholder="CÓDIGO (EX: BRA9)" oninput="searchSticker()">
-            <div id="displayResult">
-                <p style="text-align: center; color: #444; padding: 20px;">Digite o código da figurinha...</p>
+            <input type="text" id="stickerInput" placeholder="BUSCAR CÓDIGO (EX: BRA9)" oninput="searchSticker()">
+            <div id="displayResult"></div>
+        </div>
+
+        <div class="history-section">
+            <h3 style="margin-top: 0;">📋 Minhas Repetidas</h3>
+            <div id="historyList">
+                <p style="color: #444;">Nenhuma repetida cadastrada.</p>
             </div>
         </div>
     </div>
 
     <script>
-        // O álbum de 2026 terá 980 figurinhas
         const TOTAL_ALBUM = 980;
+        
+        // Mapeamento básico de siglas (Pode expandir para as 48 seleções)
+        const paises = {
+            "BRA": "Brasil", "ARG": "Argentina", "FRA": "França", "GER": "Alemanha",
+            "POR": "Portugal", "SPA": "Espanha", "ITA": "Itália", "USA": "EUA",
+            "MEX": "México", "CAN": "Canadá", "ENG": "Inglaterra", "BEL": "Bélgica",
+            "URU": "Uruguai", "MAR": "Marrocos", "JPN": "Japão", "KOR": "Coreia do Sul"
+        };
 
-        let albumData = JSON.parse(localStorage.getItem('wc26_db')) || {};
+        let albumData = JSON.parse(localStorage.getItem('wc26_v2')) || {};
 
         function save() {
-            localStorage.setItem('wc26_db', JSON.stringify(albumData));
-            updateDashboard();
+            localStorage.setItem('wc26_v2', JSON.stringify(albumData));
+            updateUI();
         }
 
-        function updateDashboard() {
+        function updateUI() {
             let coladas = 0;
-            let repetidas = 0;
+            let totalRepetidas = 0;
+            let repetidasPorPais = {};
 
-            Object.values(albumData).forEach(st => {
+            // Limpa e reconstrói as estatísticas e histórico
+            Object.keys(albumData).forEach(id => {
+                const st = albumData[id];
                 if(st.colada) coladas++;
-                repetidas += st.repetidas;
+                
+                if(st.repetidas > 0) {
+                    totalRepetidas += st.repetidas;
+                    
+                    // Lógica de agrupar por país
+                    const prefix = id.replace(/[0-9]/g, ''); // Pega só as letras (BRA, ARG...)
+                    if(!repetidasPorPais[prefix]) repetidasPorPais[prefix] = [];
+                    repetidasPorPais[prefix].push({id: id, qtd: st.repetidas});
+                }
             });
 
-            const faltantes = TOTAL_ALBUM - coladas;
-            const porcentagem = (coladas / TOTAL_ALBUM) * 100;
+            document.getElementById('stat-missing').innerText = TOTAL_ALBUM - coladas;
+            document.getElementById('stat-repeated').innerText = totalRepetidas;
 
-            document.getElementById('stat-missing').innerText = faltantes;
-            document.getElementById('stat-repeated').innerText = repetidas;
-            document.getElementById('progressFill').style.width = porcentagem + "%";
+            renderHistory(repetidasPorPais);
+        }
+
+        function renderHistory(grupos) {
+            const container = document.getElementById('historyList');
+            if(Object.keys(grupos).length === 0) {
+                container.innerHTML = '<p style="color: #444;">Nenhuma repetida ainda.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            // Ordenar países alfabeticamente
+            const siglasOrdenadas = Object.keys(grupos).sort();
+
+            siglasOrdenadas.forEach(sigla => {
+                const nomePais = paises[sigla] || sigla;
+                let html = `<div class="country-group">
+                    <span class="country-name">${nomePais}</span>`;
+                
+                // Ordenar figurinhas numericamente dentro do país
+                grupos[sigla].sort((a, b) => {
+                    return a.id.localeCompare(b.id, undefined, {numeric: true});
+                });
+
+                grupos[sigla].forEach(f => {
+                    html += `<div class="sticker-tag">${f.id} <span>x${f.qtd}</span></div>`;
+                });
+
+                html += `</div>`;
+                container.innerHTML += html;
+            });
         }
 
         function searchSticker() {
             const id = document.getElementById('stickerInput').value.toUpperCase().trim();
             const display = document.getElementById('displayResult');
 
-            if (id.length < 1) {
-                display.innerHTML = `<p style="text-align: center; color: #444; padding: 20px;">Digite o código da figurinha...</p>`;
-                return;
-            }
+            if (id.length < 1) { display.innerHTML = ''; return; }
 
-            if (!albumData[id]) {
-                albumData[id] = { colada: false, repetidas: 0 };
-            }
-
+            if (!albumData[id]) albumData[id] = { colada: false, repetidas: 0 };
             const st = albumData[id];
-            const isLegend = id.includes("LEGEND") || id.includes("EXTRA");
 
             display.innerHTML = `
-                <div class="card ${isLegend ? 'legend-card' : ''}">
-                    <h1 style="margin: 0; color: ${isLegend ? 'var(--legend)' : 'var(--primary)'};">${id}</h1>
-                    <p style="margin: 5px 0; font-weight: bold; color: ${st.colada ? 'var(--primary)' : 'var(--danger)'}">
-                        ${st.colada ? '● COLADA NO ÁLBUM' : '○ ESPAÇO VAZIO'}
-                    </p>
-
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #333;">
+                    <h2 style="margin:0; color: var(--primary)">${id}</h2>
                     <button class="btn btn-main" onclick="toggleColar('${id}')">
-                        ${st.colada ? 'Remover do Álbum' : 'Colar Agora'}
+                        ${st.colada ? 'REMOVER DO ÁLBUM' : 'MARCAR COMO COLADA'}
                     </button>
-
-                    <div style="margin-top: 15px;">
-                        <span style="font-size: 0.75rem; color: #888;">REPETIDAS (ESTOQUE):</span>
-                        <div class="qty-controls">
-                            <button class="btn-small" onclick="updateQty('${id}', -1)">-</button>
-                            <span style="font-size: 1.3rem; font-weight: bold;">${st.repetidas}</span>
-                            <button class="btn-small" onclick="updateQty('${id}', 1)">+</button>
+                    <div class="qty-row">
+                        <span>Repetidas: <strong>${st.repetidas}</strong></span>
+                        <div>
+                            <button class="btn-main" style="width:40px; padding:5px" onclick="updateQty('${id}', 1)">+</button>
+                            <button class="btn-main" style="width:40px; padding:5px; background:#444; color:#fff" onclick="updateQty('${id}', -1)">-</button>
                         </div>
                     </div>
                 </div>
@@ -257,8 +270,7 @@
             searchSticker();
         }
 
-        // Inicia o app
-        updateDashboard();
+        updateUI();
     </script>
 </body>
 </html>
